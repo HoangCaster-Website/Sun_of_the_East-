@@ -2816,6 +2816,31 @@ main > section[tabindex="-1"]:focus { outline: none; }
 .gallery-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-base); }
 
+.gallery-specialties,
+.gallery-specialties-plates {
+  display: grid;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.gallery-specialties {
+  grid-template-columns: 94fr 80fr 44fr;
+  margin-bottom: 1.15rem;
+}
+
+/* Keep the dish names and numbers printed on the photos in view. */
+.gallery-specialties .gallery-item,
+.gallery-specialties img {
+  height: auto;
+  min-width: 0;
+}
+.gallery-specialties .gallery-item:hover img { transform: none; }
+.gallery-specialties .gallery-item-overlay {
+  background: none;
+  align-items: center;
+  justify-content: center;
+}
+
 .gallery-square-grid {
   --gallery-gap: 1.15rem;
   display: flex;
@@ -2860,6 +2885,8 @@ main > section[tabindex="-1"]:focus { outline: none; }
 }
 
 @media (max-width: 1024px) {
+  .gallery-specialties { grid-template-columns: 94fr 80fr; }
+  .gallery-specialties-plates { grid-column: 1 / -1; }
   .gallery-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 210px; }
   .gallery-item--hero { grid-column: span 2; grid-row: span 1; }
   .gallery-item--tall { grid-row: span 1; }
@@ -2867,6 +2894,8 @@ main > section[tabindex="-1"]:focus { outline: none; }
 }
 
 @media (max-width: 520px) {
+  .gallery-specialties, .gallery-specialties-plates { gap: 0.75rem; }
+  .gallery-specialties { margin-bottom: 0.75rem; }
   .gallery-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 165px; gap: 0.75rem; }
   .gallery-square-grid { --gallery-gap: 0.75rem; }
 }
